@@ -163,5 +163,164 @@ Aynısı yalnızca ağda finansal hisseye sahip ağ aktörlerinin bloklarını d
 
 **<span style="text-decoration:underline;">Yönlendirilmiş Doğrusal Olmayan Grafikler</span>**: Dahası, [IoT Chain](https://iotchain.io/)”, “[Byteball](https://obyte.org/)”, “[Nano](https://docs.nano.org/)” ([Block Lattice](https://docs.nano.org/integration-guides/the-basics/#block-lattice-design)), ve [IOTA](https://www.iota.org) ([Tangle](https://www.iota.org/research/meet-the-tangle)) gibi [Yönlendirilmiş Döngüsel Olmayan Grafikleri](https://en.wikipedia.org/wiki/Directed_acyclic_graph) kullanan bir dizi protokol vardır. DAG'lerin uzlaşı mekanizması, blokzincirlerinden tamamen farklıdır. Yönlendirilmiş Döngüsel Olmayan Grafikler, verileri birbiri ardına onaylanacak bloklar halinde bir araya toplamak yerine, geçmiş verilere başvurur ve doğrulama için yeni eklenen verileri gerektirir. Genellikle, her yeni işlemin kendisinden daha önce gelen iki işlemi referans vermesi ve doğrulaması gerekir. Ağ bunu yaparken iç içe geçen ve onaylanmış işlemlerin bir grafiğini oluşturur. Bir nod önceki bir işlemi yanlış bir şekilde doğrularsa, o nodun işlemi diğer katılımcılar tarafından onaylanmaz.
 
+## Token’lı mı yoksa Token’sız mı?
+
+Orijinal Bitcoin protokolüne değiştirilmiş yönetişim kurallarını uygulayan türetilmiş teknolojilerin ortaya çıkmasıyla, farklı dağıtık defter sistemlerini sınıflandırılması gerekliliği ortaya çıkmıştır. Esas farklılıklar, kimlerin (i) işlemleri doğrulama, (ii) deftere işlem yazma ve (iii) işlemleri okuma ve (iv) ağı kullanma izni olduğu sorusu etrafında tasarlanmıştır. Defterin türüne bağlı olarak cevap değişecektir. İşleri basitleştirmek adına, herkesin, kamusal ağlarda herkesin işlemlerini okuyabildiğini, yazabildiğini, doğrulaya bildiğini ve dolayısıyla ağı kullanabildiğini söyleyebiliriz. Özel ağlarda ise yalnızca davet edilen üyeler işlemleri okuyabilir, yazabilir, doğrulayabilir ve ağı kullanabilir. Hibrit varyasyonlar da mümkündür. Örneğin, işlemlerin onaylanması ve yazılması yalnızca davetle gerçekleşir ancak (belirli) işlemleri okumak herkese açıktır. Kamusal ve izinsiz ağlarda, önceden tanımadıklarından, uzlaşı protokolüne katılan tüm nodlara güvenilmez. Merkezi bir kuruluşun izni olmadan, herkes protokolü ve defterin mevcut sürümünü bunları yapmak için indirebilir:
+
+* Yerel cihazda, ağdaki işlemleri doğrulayacak, tam bir nod çalıştırma.
+
+* Bir işlem bloğu madenciliği yapma, deftere veri ekleme, böylece uzlaşı sürecine (Proof-of-Work) katılma ve süreçte ağ token’ları kazanma.
+
+* Ağ üzerinden token’lar gönderme ve işlem geçerliyse, bunların deftere dahil edilmesini bekleme.
+
+* Ağdaki tüm işlemlerle ilgili verilerin gerçekliğini doğru kılma veya tam bir nodda depolanan blokzinciriyle alakalı tüm veriler üzerinde bir zincir analizi (büyük veri) yapmak için kamusal blok keşfi yazılımı kullanmak.
+
+Böyle bir kurulum için bir uzlaşı mekanizması, kötü niyetli girişimleri hesaba katmalıdır. Token, bu güvenilmez aktörler ağını saldırılara karşı dirençli hale getirmek için önemli bir araçtır. Token’laştırılmış teşvikler, güvensiz ağları güvenli hale getirirken, aynı zamanda onları çok yavaşlatır. Kamusal ve izinsiz ağlar saniyede yalnızca birkaç işlemi gerçekleştirebilir, bu da bunların yüksek işlem hacimli büyük ölçekli uygulamalar için kullanılmasını olanaksız hale getirir. Ancak, bu ölçeklenebilirlik sorunlarını çözmek için şu anda çeşitli teknolojik çözümler öneriliyor ve uygulanıyor. (Dahası için: Ekler – Ölçülebilirlik Çözümleri).
+
+Öte yandan özel ve izinli defterler ise ikili sözleşmeli anlaşmalarla federal bir yapıya sahiptir. Sadece davetli üyelerin olduğu bir kulüptür. Ağ, keyfi amaçları olan katılımcılara erişilebilir kılınmaz. Üyeler birbirlerine güvenirler çünkü aralarında ikili sözleşmeler vardır ve bir şeyler ters giderse kime dava açacaklarını bilirler. Bu nedenle, izinli defterler, koordine edilmiş eylemleri teşvik etmek için bir token’a ihtiyaç duymaz, bu oysa izinsiz ağların ayrılmaz bir parçasıdır. Katılan tüm nodların kimliklerinin önceden bilinmesi, “sybil saldırılarına” karşı doğal bir koruma sağlar. Bu nedenle, özel ve izinli defterler, sayısız miktarda anonim nodla uğraşmak zorunda olmadıkları için saniyede çok daha fazla işlem gerçekleştirebilir. Ayrıca, defter verileri herkese açık olarak erişilebilir olmadığından, mevcut en son teknolojiye sahip kamusal blokzinciri ağlarından daha fazla mahremiyet sağlarlar. İşlem doğrulamaları önceden seçilmiş katılımcılar tarafından yapılır. Örneğin her biri bir nod işleten 60 finansal kurumun, bir bloğu geçerli kılabilmesi için en az 40 kurumun her bir işlemi imzalamasını bekler.  Sektöre ve kullanım durumuna bağlı olarak, defterin verilerini okuma hakkı halka açık, kısmen halka açık veya katılımcılarla sınırlı olabilir şekilde belirlenebilir.
+
+Çoğu blokzinciri literatürü izinli ve izinsiz defterler arasında ikili bir ayrım yapsa da, “yüzde 100 izinsiz” defter diye bir şey olmadığını düşünüyorum. Her uzlaşı mekanizması, işlemleri doğrulamak veya deftere yazabilmek için yapılması gereken minimum bir yatırım eşiği gereksinimine sahiptir. Ancak dünya nüfusunun çoğunluğu Bitcoin token’larını çıkarmak için yeterince güçlü özel donanım satın alacak ekonomik araçlara sahip değildir. Yalnızca kamusal bir blokzinciri ağındaki işlemleri doğrulayan ve madencilik noduyla aynı düzeyde donanım yatırımı gerektirmeyen tam bir nod için bile, bu işi yapacak kişinin standart bir PC'ye yatırım yapılması gerekir. Bu kitabın yazıldığı dönemde, işlemleri doğrulamak için bir PC satın almak için en az birkaç yüz EUR[^8] harcamak zorundasınız. Ortalama bir Avrupa hane geliri için 500 EUR çok para olmasa da, dünya nüfusunun önemli bir bölümünün aylık gelirini aşmaktadır. Madencilik bilgisayarı için gereken maliyetlerden bahsetmiyorum bile.
+
+Örneğin “Proof-of-Stake”a dayalı bir uzlaşı herkese açık olsa da, tamamen izinsiz değildir. Uzlaşı mekanizmasının işlemleri doğrulayabilmesi için minimum miktarda ağ token’ına sahip olmanızı gerektirir. Bu nedenle "izinsiz" terimi, ikili olarak kullanamayacağımız, daha çok "daha az izinli" ile "tamamen izinli" arasında değişen bir gradyan olarak kullanmamız gereken göreceli bir terimdir. Dağıtık defterlerin böyle erken bir döneminde, hükümet düzenlemesine tabi bir dağıtık defter inşa etmek isteyen sıkı denetlenen endüstriler için izinli çözümler kullanışlı olabilir. Özel blokzincirlerinin finansal sistemde bir devrim yaratması pek olası değildir ama eski sistemlerin yerini alarak sektörü daha verimli hale getirebilirler. Altta yatan teknoloji olgunlaştığında, daha ölçeklenebilir olduğunda ve düzenleyiciler tarafından daha iyi anlaşıldığında, kamusal ve izinsiz ağların daha fazla kullanılmasına yönelik atılmış büyük bir adım olacaktır.
+
+Teknolojinin orta ve uzun vadede nasıl ortaya çıkacağı belli değildir. Bazıları, özel şirketlerin halka açık internete bağlanmaktan korktukları için kendi özel ağlarını kurdukları 1990'ların başında olduğu gibi, izin verilen defterlerin de bu "İç Ağlarla" ile aynı kaderi paylaşabileceğini tahmin ediyor. Zamanla bu korku ortadan kalkmıştır. Günümüzde iç ağlar, yüksek düzeyde güvenlik gerektiren çok sınırlı durumlarda kullanılmaktadır.
+
+***
+![Public Ledgers vs. Private Ledgers](https://github.com/sherminvo/TokenEconomyBook/blob/main/imgs/12_PublicPrivateLedgers.png)
+***
+
+## Kullanım Örnekleri ve Uygulamalar
+
+Blokzincir ağları ve türetilmiş dağıtık defter sistemleri, hak yönetimi için bir altyapı sağlar. Her sürecin, görevin ve ödemenin tanımlanabileceği, doğrulanabileceği, saklanabileceği ve paylaşılabileceği bir dijital kaydı ve imzası olacaktır. Avukatlar, brokerler, bankacılar ve kamu yöneticileri gibi aracıların birçok görevinin yerini dağıtık defter sistemleri alabilir. Bireyler, kuruluşlar, makineler ve algoritmalar artık birbirleriyle çok az sürtüşme ve mevcut işlem maliyetinin yalnızca bir kısmıyla etkileşime girebilir. Bu yeni altyapı, birçok yeni uygulamaya olanak tanır ve bunların en önemlileri şunlardır:
+
+**<span style="text-decoration:underline;">Şeffaflık ve Kontrol</span>:** Blokzincir ağları ve diğer dağıtık defterler, token’laştırılmış finansal hizmetler de dâhil olmak üzere, mal ve hizmetlerin tedarik zincirinde daha fazla şeffaflık ve kontrol sağlar. Bu tedarik zinciri şeffaflığı, yolsuzluğun azaltılması ve verilerimizin başına neler geldiği konusunda daha fazla kontrol sağlamak gibi birçok soruyu yanıt olacaktır.
+
+**<span style="text-decoration:underline;">Bürokrasinin Azaltılması</span>:** Akıllı sözleşmeler ve benzeri hak yönetimi çözümleri, bürokratik ve ticari işlemlerin koordinasyon maliyetlerini azaltma potansiyeline de sahiptir. (Daha fazlası için: Bölüm 2 – Akıllı Sözleşmeler).
+
+<span style="text-decoration:underline;">Kurumların Temsilci-Vekil İkilemi Çözümü</span>: Dağıtık defterler ayrıca yeni bir tür merkezsizleşmiş ve bazen de otonom kuruluşlar için küresel bir koordinasyon aracı sağlar.  (Daha fazlası için: Bölüm 2 – Kurumsal Ekonomi ve DAO’ların Yönetişimi).
+
+**<span style="text-decoration:underline;">Gözde Uygulama olarak Token'lar</span>**: Bitcoin ağının bir uygulaması olan kriptografik token’lar ve türetilmiş defterler, birkaç satır kodla görsel olarak çekici internet siteleri yaratılmasını ve komuta-hattı arayüzü yerine linkleri takip ederek İnternette dolaşmasını sağlayan ve WWW’nın ortaya çıkması kadar devrimseldir. Birkaç satırlık akıllı sözleşme koduyla token oluşturmak da aynı derecede kolay hale gelmiştir. (Daha fazlası için: Bölüm 3 ve Bölüm 4).
+
+Dağıtık defterlerin en büyük kullanım örneklerinden biri, mal ve hizmetlerin tedarik zinciri boyunca şeffaflık ve kaynak sağlamasıdır. Tedarik zincirleri, dinamik bir ağ üzerinden malları, ödemeleri ve belgeleri değiş tokuş eden, coğrafi olarak uzak ve yasal olarak bağımsız varlıklardan oluşan karmaşık bir ağı temsil eder. Mimarileri blokzinciri ağlarına oldukça benzer ancak blokzinciri ağlarının aksine tüm belgeler veri silolarından yönetilir. Neticede bu tedarik zinciri ağları boyunca belge işleme sistemleri genellikle verimsizdir, karmaşık arayüzlere sahiptir ve yoğun maliyetlidir. Hem şirketlerin hem de bireylerin sürdürülebilir davranışlarını takip etmek zordur ve iyi ödüllendirilemez. Alıcılar ve satıcılar potansiyel dolandırıcılık, kirlilik veya insan hakları ihlalleri dahil olmak üzere satın aldıkları ürünlerin menşei hakkında çok az bilgiye sahiptir veya hiç bilgi sahibi değildir.
+
+Dağıtık defterler, tedarik zinciri boyunca birbirinden farklı ağ aktörünün sorunsuz bir şekilde veri alışverişi yapmasına izin verir. Denetim ve uygulama işlemleri otomatikleştirilebilir olduğundan, çoklu belge kopyası ve veri tutarsızlıkları gibi zorlukları azaltabilir, belgeleri ve işlemleri neredeyse gerçek zamanlı olarak işleyebilirler. Bu sayede küresel tedarik zincirleri boyunca mal ve hizmetlerin kaynağını takip etmek bugünden çok daha uygulanabilir hale gelebilir. Web3 tabanlı çözümler, (i) çevresel etkilere ve (ii) yediğimiz gıdanın kökenine, üretim türüne ve içeriğine ve bitkilerin yetiştirildiği koşullara veya hayvanlara nasıl davrandığına ilişkin daha fazla alanda şeffaflık sağlayabilir. “Provenance”, “Ambrosus”, “Modum”, “OriginTrail”, “Vechain”, “Wabi” veya “Wantonchain” gibi birçok şirket ve endüstriyel girişim, verimsizlikleri gideren, işletme sermayesini serbest bırakan ve mal ve hizmetleri daha erişilebilir kılan, kendi değer zincirlerini optimize etmek için Web3 tabanlı altyapıları uygulamaya başladı. Bununla birlikte bu tür çözümler, her zaman, makine öğrenimi algoritmaları ve fiziksel Web'den (veya Nesnelerin İnterneti'nden) gelen verilere kadar bir dizi teknolojinin bir birleşimine ihtiyaç duyar. (Daha fazlası için: Bölüm 2 – Akıllı Sözleşme Oracle’ları.)
+
+Ayrıca dağıtık defter uygulamaları genel çalışma koşulları, çocuk işçiliği veya adil ücretler gibi insan hakları konusunda da daha iyi hesap verebilirlik sağlayabilir. Bu tür çözümler üzerinde çalışan projeler: “bext360,” “fairfood,” and “Namahe”dir. Dahası bunlar özel verilerimiz üzerinde daha fazla kontrol sağlamak (daha fazlası için: Bölüm 1 – Kullanıcı-Merkezli Kimlikler – Verilerin Korunması) ve P2P veri pazarları oluşturmak (Okyanus Protokolü) için de kullanılabilirler. Teoride, kişinin kişisel verilerine ne olduğuna dair bu düzeyde bir şeffaflık, mevcut çözümlerle de sağlanabilirken, merkezi bir kuruma güvenmemiz gerekir.
+
+### Bölüm Özeti
+
+> Blokzincir ağları, bilgilerin değiştirilemez olduğu ve şifreli kopyalarının ağdaki her bilgisayarda depolandığı, paylaşımlı ve dağıtık bir defteri kolektif olarak koruyan kamu altyapılarıdır.
+
+> Defter, şimdiye kadar yapılmış tüm işlemleri içerir. İşlemler dışarıdan değiştirilmeye karşı korumalı bir şekilde saklanır: çünkü bir blokta yapılan değişiklik sonraki blokları da değiştirir. Ağdaki tüm bilgisayarlarda saklanan defter, her bir token’ın yalnızca bir kez transfer edildiğini garanti eder. Dijital bir noter ve kamusal olarak doğrulanabilir bir zaman damgası görevi görürler.
+
+> Ağda ki tüm katılımcıların aynı verilere gerçek zamanlı olarak eşit erişimi vardır. Ağ tarafından işlenen işlemler tüm aktörler için şeffaftır ve kökenlerine kadar takip edilebilirler.
+
+> Dağıtık veritabanlarından farklı olarak, blokzincirler, birbirine güvenmeyen farklı tarafların merkezi bir yöneticiye ihtiyaç duymadan bilgi paylaşabileceği dağıtık kontrole izin verir. İş mantığı ve yönetişim kurallarının uzlaşı protokolleri ve akıllı sözleşmelerle yürüttüğü algoritmik yönetim, sosyo-ekonomik faaliyetlerimizde bir üst seviye otomasyona ulaşılmasını sağlar.
+
+> Blokzincir kavramı, P2P ağları fikri üzerine kuruludur ve her aktörün normalde birbirlerini tanımasalar veya güvenmeseler bile güvenebileceği evrensel bir veri seti sağlar. Birbirlerini tanımayan, güvenmeyen, farklı ülkelerde yaşayan ve farklı kanunlara tabi olan insan ve kurumlar ile aralarında yasal olarak bağlayıcı anlaşmalar olmayan kişilerin birbirleriyle İnternet üzerinde bankalar, İnternet platformları ve diğer tarz aracılık kurumlarrı gibi güvenilir üçüncü kişilere ihtiyaç olmadan etkileşime girmesini sağlar.
+
+> Kriptografik olarak güvenli P2P ağları hakkındaki ilk fikirler, 1980'lerden beri akademik ortamlarda farklı evrimsel aşamalarda tartışılmaktadır. Ancak Bitcoin'in ortaya çıkmasından önce, değer değiş tokuşunu garanti edecek güvenilir aracılara ihtiyaç duymadan, çifte harcama probleminden kaçınmayı başarabilen pratik bir P2P ağı uygulaması hiç olmamıştır. "Çift harcama problemi", hali hazırda İnternet'te dosya formatında olan dijital paranın kopyalanabilmesi ve aynı dijital dosyanın kopyalarının aynı anda bir bilgisayardan birden fazla bilgisayara gönderilebilmesi durumu anlamına gelir.
+
+> Proof-of-Work gibi uzlaşı mekanizmaları dağıtık kontrole izin verir. Bunlar ekonomik teşvikler ve kriptografinin birleşimine dayanırlar. Uygulamalı oyun teorisi, ağ aktörlerini yerel bir ağ token’ı ile ödüllendirmek için kullanılır. Bu ödül mekanizması, ağı aldatmanın ekonomik olarak mümkün olmayacağı bir şekilde tasarlanmıştır. Bunu yapmak için gereken muazzam bilgi sayımsal işlem gücü nedeniyle blokzincirini tahrif etmek oldukça zordur.
+
+> Kamusal ve izinsiz ağların aksine, izinli ağlarda kullanıcılar yalnızca davetle katılır; bu, tüm doğrulayıcıların bir konsorsiyumun üyesi olduğu anlamına gelir.
+
+> “Dağıtık defter”, kayıtları veya bilgileri izinli veya izinsiz olarak kullanan herkese dağıtan, ve bunları uzlaşı mekanizmalarından veya veri yapılarından bağımsız olarak dağıtan teknolojileri tanımlamak için kullanılan bir şemsiye terim olarak ortaya çıkmıştır.
+
+### Bölüm Kaynakçası ve İleri Okumalar
+
+* Agreda, Victor: “Taxonomy of Blockchain Consensus,”[ https://strategiccoin.com/taxonomy-of-blockchains-consensus-2018/](https://strategiccoin.com/taxonomy-of-blockchains-consensus-2018/)
+* Antonopoulos, Andreas; „Bitcoin security model: trust by computation“. Radar. O‘Reilly, 2014, Archived from the original on 31 October 2018: [http://radar.oreilly.com/2014/02/bitcoin-security-model-trust-by-computation.html](http://radar.oreilly.com/2014/02/bitcoin-security-model-trust-by-computation.html)
+* Antonopoulos, Andreas M.; “Mastering Bitcoin. Unlocking Digital Cryptocurrencies”, Sebastopol, CA: O‘Reilly Media, 2014
+* Back, Adam; „A partial hash collision based postage scheme“, October 2014[ http://www.hashcash.org/papers/announce.txt](http://www.hashcash.org/papers/announce.txt)
+* Ballandies, Mark C.; Dapp, Marcus M.; Pournaras, Evangelos: “Decrypting Distributed Ledger Design - Taxonomy, Classification and Blockchain Community Evaluation”, 2018:[ https://arxiv.org/pdf/1811.03419.pdf](https://arxiv.org/pdf/1811.03419.pdf)
+* Bitcoin.Wiki contributors: “Softfork”, Bitcoin Wiki: [https://en.bitcoin.it/wiki/Softfork](https://en.bitcoin.it/wiki/Softfork) (accessed Nov 30, 2018).
+* Buterin, Vitalik: “The Meaning of Decentralization”, Feb 6, 2017:[ https://medium.com/@VitalikButerin/the-meaning-of-decentralization-a0c92b76a274](https://medium.com/%2540VitalikButerin/the-meaning-of-decentralization-a0c92b76a274)
+* Buterin, Vitalik: “On Public and Private Blockchains”, Aug 6, 2015:[ https://blog.ethereum.org/2015/08/07/on-public-and-private-blockchains/](https://blog.ethereum.org/2015/08/07/on-public-and-private-blockchains/)
+* Catalini, Christian; Gans, Joshua S.; „Some Simple Economics of the Blockchain“. SSRN Electronic Journal, 2016
+* Ethereum White Paper:[ https://github.com/ethereum/wiki/wiki/White-Paper](https://github.com/ethereum/wiki/wiki/White-Paper)
+* Ethereum Yellow Paper:[ https://ethereum.github.io/yellowpaper/paper.pdf](https://ethereum.github.io/yellowpaper/paper.pdf)
+* Gervais, Arthur; Karame, Ghassan O.; Capkun, Vedran; Capkun, Srdjan. „Is Bitcoin a Decentralized Currency?“, InfoQ & IEEE computer society, Archived from the original on 10 Nov 2018: https:/[/w](http://www.researchgate.net/publication/270802537_Is_Bitcoin_a_Decentralized_Currency)w[w.researchgate.net/publication/270802537_Is_Bitcoin_a_Decentralized_Currency](http://www.researchgate.net/publication/270802537_Is_Bitcoin_a_Decentralized_Currency)
+* Golden, Sara; Price, Allison: “Sustainable Supply Chains. Better Global Outcomes with Blockchain.” Jan 2018, retrieved from: [https://www.newamerica.org/documents/2067/BTA_Supply_Chain_Report_r2.pdf](https://www.newamerica.org/documents/2067/BTA_Supply_Chain_Report_r2.pdf)
+* Jackson, Matthew O.: “Mechanism Theory”, Humanities and Social Sciences 228-77, California Institute of Technology Pasadena, California 91125, U.S.A. October 12, 2000, revised December 8, 2003
+* Kravchenko, Pavel: “Ok, I need a blockchain, but which one?”, Sep 26, 2016:[ https://medium.com/@pavelkravchenko/ok-i-need-a-blockchain-but-which-one-ca75c1e2100](https://medium.com/%2540pavelkravchenko/ok-i-need-a-blockchain-but-which-one-ca75c1e2100)
+* Nakamoto, Satoshi: “Bitcoin: A Peer-to-Peer Electronic Cash System”, 2008: https://bitcoin.org/bitcoin.pdf
+* N.N. “A Crash Course in Mechanism Design for Cryptoeconomic Applications - Understanding the Basic Fundamentals of “Cryptoeconomics”, BlockChannel, Oct 17, 2017: [https://medium.com/blockchannel/a-crash-course-in-mechanism-design-for-cryptoeconomic-applications-a9f06ab6a976](https://medium.com/blockchannel/a-crash-course-in-mechanism-design-for-cryptoeconomic-applications-a9f06ab6a976)
+* N.N.: "Blockchains: The great chain of being sure about things", The Economist, 31 October 2015: [https://www.economist.com/briefing/2015/10/31/the-great-chain-of-being-sure-about-things](https://www.economist.com/briefing/2015/10/31/the-great-chain-of-being-sure-about-things)
+* Poelstra, Andrew: “Mimblewimble”, 2016-10-06 (commit e9f45ec)[ diyhpl.us/~bryan/papers2/bitcoin/mimblewimble-andytoshi-draft-2016-10-20.pdf](http://diyhpl.us/~bryan/papers2/bitcoin/mimblewimble-andytoshi-draft-2016-10-20.pdf)
+* Satyawan, Tarar “A Crash Course on Consensus Protocols”, May 9, 2018:[ https://medium.com/@satyawan.tarar1985/a-crash-course-on-consensus-protocols-29264c393097](https://medium.com/%2540satyawan.tarar1985/a-crash-course-on-consensus-protocols-29264c393097)
+* Tasca, Paolo; Tessone, Claudio J,: “A Taxonomy of Blockchain Technologies: Principles of Identification and Classification”, Ledger, Vo[l 4, 2019: http://ledger.pitt.edu/ojs/index.php/ledger/issue/view/5](http://ledger.pitt.edu/ojs/index.php/ledger/issue/view/5)
+* Stark, Josh: “Making Sense of Cryptoeconomics”, Aug 19, 2017 https:/[/w](http://www.coindesk.com/making-sense-cryptoeconomics)w[w.coindesk.com/making-sense-cryptoeconomics](http://www.coindesk.com/making-sense-cryptoeconomics)
+* Tomaino, Nick, “Cryptoeconomics 10”, Jun 4, 2017,[ https://thecontrol.co/cryptoeconomics-101-e5c883e9a8ff](https://thecontrol.co/cryptoeconomics-101-e5c883e9a8ff)
+* Wang, Wenbo; Dinh Thai Hoang, Hu, Peizhao; Xiong, Zehui; Niyato, Dusit; Wang, Ping; Wen, Yonggang; In Kim, Dong: “A Survey on Consensus Mechanisms and Mining Strategy Management in Blockchain Networks”:[ https://arxiv.org/pdf/1805.02707.pdf](https://arxiv.org/pdf/1805.02707.pdf)
+* Wei, Bai: “Mechanism Design in Cryptoeconomics”, May 31, 2018:[ https://medium.com/secbit-media/mechanism-design-in-cryptoeconomics-6630673b79af](https://medium.com/secbit-media/mechanism-design-in-cryptoeconomics-6630673b79af)
+* Voshmgir, Shermin: “Blockchain & Sustainability,” Crypto3conomics blog, Medium, Aug 11, 2018, retrieved from: https://medium.com/crypto3conomics/blockchain-sustainability-7d1dd90e9db6
+* Wikipedia contributors: "Blockchain," Wikipedia, The Free Encyclopedia, [https://en.wikipedia.org/wiki/Blockchain](https://en.wikipedia.org/wiki/Blockchain) (accessed Nov 11, 2018).
+* Witherspoon, Zane :"A Hitchhiker’s Guide to Consensus Algorithms," November 28th 2017: [https://hackernoon.com/a-hitchhikers-guide-to-consensus-algorithms-d81aae3eb0e3](https://hackernoon.com/a-hitchhikers-guide-to-consensus-algorithms-d81aae3eb0e3)
+* Bitcoin 51% Attack Calculator:[ https://gobitcoin.io/tools/cost-51-attack/](https://gobitcoin.io/tools/cost-51-attack/)
+* 51% Attack Calculator: [https://crypto51.app/](http://www.crypto51.app/)
+* Ambrosus:[ https://ambrosus.com/](https://ambrosus.com/)
+* Bitcoin Gold:[ https://bitcoingold.org/](https://bitcoingold.org/)
+* Bitcoin Diamond:[ https://www.bitcoindiamond.org/](https://www.bitcoindiamond.org/)
+* Bitcoin Cash:[ https://www.bitcoincash.org/](https://www.bitcoincash.org/)
+* Bitcoin Platinum:[ https://bitcoinplatinum.github.io/](https://bitcoinplatinum.github.io/)
+* BitShares:[ https://bitshares.org/](https://bitshares.org/)
+* Block Lattice:[ https://docs.nano.org/integration-guides/the-basics/#block-lattice-design](https://docs.nano.org/integration-guides/the-basics/#block-lattice-design)
+* Black[Coin: http://blackcoin.co/](http://blackcoin.co/)
+* Bitcoin Cash: [https:bitcoincash.org/](http://www.bitcoincash.org/)
+* Byteball:[ https://byteball.org/](https://byteball.org/)
+* Cardano: [https://cardano.org/en/home/](http://www.cardano.org/en/home/)
+* Colored Coins: [http://coloredcoins.org/](http://coloredcoins.org/)
+* Cosmos: [https://cosmos.com/](http://www.cosmos.com/)
+* Decred: [https://decred.org/](http://www.decred.org/)
+* Dfinity: [https://dfinity.org/](https://dfinity.org/)
+* fairfood: [http://fairfood.nl/](http://fairfood.nl/)
+* Ethereum Classic:[ https://ethereumclassic.org/](https://ethereumclassic.org/)
+* EOS:[ https://eos.io/](https://eos.io/)
+* Hyperledger Fabric: [https://hyperledger.org/projects/fabric](http://www.hyperledger.org/projects/fabric)
+* Litecoin:[ https://litecoin.org/](https://litecoin.org/)
+* Lisk:[ https://lisk.io/](https://lisk.io/)
+* IOTA: [https://iota.org/](http://www.iota.org/)
+* IoT Chain:[ https://iotchain.io/](https://iotchain.io/)
+* Mastercoin:[ https://en.wikipedia.org/wiki/Mastercoin](https://en.wikipedia.org/wiki/Mastercoin)
+* Modum:[ https://modum.io/](https://modum.io/)
+* Nano:[ https://nano.org/](https://nano.org/)
+* Neo:[ https://neo.org/](https://neo.org/)
+* Nxt:[ https://nxt.org/](https://nxt.org/)
+* NuShares/NuBits: [https://nubits.com/nushares](http://www.nubits.com/nushares)
+* Ocean:[ https://oceanprotocol.com/](https://oceanprotocol.com/)
+* OriginTrail:[ https://origintrail.io/](https://origintrail.io/)
+* Provenance: [https://provenance.org/](http://www.provenance.org/)
+* Qora: [http://www.qora.org/](http://www.qora.org/)
+* Ontology: [https://ont.io/](https://ont.io/)
+* Ripple:[ https://ripple.com/](https://ripple.com/)
+* Stellar: [https://stellar.org](http://www.stellar.org/)/
+* Steemit:[ https://steemit.com/](https://steemit.com/)
+* Tezos:[ https://tezos.com/](https://tezos.com/)
+* Vechain: [https://www.vechain.org/](https://www.vechain.org/)
+* Wabi:[ https://wacoin.io/](https://wacoin.io/)
+* Wantonchain: [https://www.waltonchain.org/](https://www.waltonchain.org/)
+
+### Dipnotlar
+
+[^1]: Anonim bir ağda, sözde bir sybil saldırısı, tek bir kullanıcının (takma adlar altında)  uzlaşı sürecini etkilemek için birden fazla varlık oluşturabileceği bir saldırıdır.
+
+[^2]: Dünya çapında bir bilgisayar ağı olan Bitcoin ağı, ağ gecikmelerine (ağ verilerinin işlenmesinde ki gecikmeler) sahiptir. Gecikmeleri hesaba katmak için Bitcoin protokolü, ortalama olarak her 10 dakikada bir blok oluşturulması gerektiğini belirtir.
+
+[^3]: Ethereum sert çatalı, koddaki bir güvenlik açığı nedeniyle yaklaşık 50 milyon USD'nin kaybolduğu “TheDAO” olayından kaynaklandı. Bu kayba yol açan işlemi geriye dönük olarak sansürleyen bir sert çatal oldukça politize olmuştu. Sert çatalın muhalifleri, defterin değişmezliği konusunda ısrar etti. Sonuç olarak, sert çatala karşı olan azınlık ağının tokeni - Ethereum Classic - bir değişim borsasında listelenen ilk azınlık ağı token’ı olarak tarihe geçti.
+
+[^4]: Ağda ki tıkanıklık nedeniyle Bitcoin ağındaki işlem ücretlerinin artması, topluluktaki bazı geliştiricileri sert çatal gerektiren bir protokol güncellemesiyle blok boyutunu artırma önerisi sunmaya itti. Teklif diğer ağ geliştiricilerinin önemli bir muhalefetini çekti. İki yıllık bir tartışmanın ardından, tartışmalı sert çatal Temmuz 2017'de gerçekleştirildi ve farklı bir teklifle Bitcoin Cash adında yeni bir topluluğun oluşmasına yol açtı. 1 Ağustos 2017'de Bitcoin Cash yaklaşık 240 ABD Dolarından işlem görmeye başlarken Bitcoin yaklaşık 2700 ABD Dolarından işlem gördü.
+
+[^5]: Akıllı sözleşmeler, kodda yazılı olan token transferinin keyfi kurallarını düzenleyen, denetleyen ve yürüten bilgisayar programlarıdır. Bu kurallar, blokzinciri ağı olan ağdaki tüm bilgisayarların uzlaşısıyla kendi kendine uygulanır. (Daha fazlası için: Bölüm 2 – Akıllı Sözleşmeler).
+
+[^6]: "Uzlaşı", bilgisayar biliminde, dağıtık bir bilgisayar ağının, yine dağıtık bir hesaplama işlemi sırasında ihtiyaç duyulan belirli bir şey üzerinde nasıl anlaşabileceğini ifade eden bir terimdir; bu sayede, ağ nodlarının belirli bir çoğunluğu, en az bir diğer nod tarafından önerilen aynı değer üzerinde anlaşmalıdır.
+
+[^7]: Ethereum ve Bitcoin’de ki Proof-of-Work farklıdır. Bu tip farklılıkların örnekleri: değişim gösteren hash’leme algoritması türleri, (SHA-256’ya karşı Ethash) değişim gösteren blok zamanı hedefi ortalaması (10 dakikaya karşı 15 saniye) ve değişim gösteren ödeme planları (sadece esas blok üreticisine karşı bazı kabul edilmeyen blokların ödüllendirilmesi/Ucles örneği).
+
+[^8]: Bir Raspberry PI (ulaşılabilir bir mini bilgisayar) ve 100 Euro’dan az olan bir SD kartı üzerinde tam bir nod çalıştırmak mümkündür. Ancak tüm blokzinciri indirebilmek için standart bir bilgisayara ihtiyacınız vardır (en azından BTC ve ETH için). Bir kez tüm defter indirildiğinde bir kişi Raspberry PI üzerinde tam bir nod çalıştırabilir.
+
+
+
+
 
 
