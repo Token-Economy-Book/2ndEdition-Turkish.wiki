@@ -28,7 +28,7 @@
 
 *[[Token Güvenliği: Kriptografi]]
 
-*[[Tokenları Kim Kontrol Ediypr? Kullanıcı Merkezli Kimlikler]]
+*[[Tokenları Kim Kontrol Ediyor? Kullanıcı Merkezli Kimlikler]]
 
 **[[Web3 Uygulamaları]]
 
