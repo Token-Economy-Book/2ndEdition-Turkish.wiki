@@ -122,7 +122,7 @@ Bir mekanizma oluşturmak, bir takım kısıtlamalar altında olan bireysel akt�
 > Kuralları, aracıları, nodları, token’ları ve yönetişim yapıları da dâhil olmak üzere, özerk bir aktör ağını yöneten protokoller, şirketlerden ziyade ulus devletlere benzemektedir. Bu nedenle, bu aktörlerin davranışlarını modellemek için ulus devletlerin kullandıkları araçları analiz etmek gerekir. Bunların arasında makroekonomi, mikroekonomi ve özellikle davranışsal ekonomi, davranışsal finans, davranışsal oyun teorisi ve kurumsal ekonomi, ekolojik ekonomi ve karmaşıklık ekonomisi gibi bazı heterodoks okullar vardır.
 
 ***
-### CBölüm Kaynakçası ve İleri Okumalar
+### Bölüm Kaynakçası ve İleri Okumalar
 
 * Aggarwal, Raj: „Animal Spirits in Financial Economics: A Review of Deviations from Economic Rationality“. International Review of Financial Analysis, 32 (1): 179–87, 2014
 * Camerer, Colin: „Progress in behavioral game theory“. Journal of Economic Perspectives. 11 (4): 172, 1997: http://authors.library.caltech.edu/22122/1/2138470%5B1%5D.pdf
